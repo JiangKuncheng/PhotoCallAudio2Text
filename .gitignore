@@ -1,0 +1,45 @@
+# Python
+.venv/
+offline-venv/
+__pycache__/
+*.pyc
+*.pyo
+
+# 模型、SDK、工具等大文件（按 docs/APK_BUILD.md 重新下载）
+models/
+tools/
+offline_dist/
+mobileapp/
+*.onnx
+*.aar
+*.aac
+*.amr
+*.m4a
+*.mp3
+*.wav
+*.zip
+*.tar.gz
+*.tar.bz2
+
+# 安卓构建产物
+apk_build/.gradle/
+apk_build/build/
+apk_build/app/build/
+apk_build/app/libs/
+apk_build/app/src/main/assets/model/
+apk_build/aar_extract/
+apk_build/local.properties
+apk_build/.idea/
+*.iml
+
+# App 安装包与运行输出
+*.apk
+uploads/
+output/
+
+# 临时与系统文件
+*.log
+.DS_Store
+Thumbs.db
+_*.json
+

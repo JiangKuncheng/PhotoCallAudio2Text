@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#111827" />
+  <title>通话转写助手</title>
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="app-bar">
+    <div class="app-bar-inner">
+      <div class="brand">
+        <div class="logo">音</div>
+        <div>
+          <h1>通话转写助手</h1>
+          <p class="subtitle">本地识别 · 区分通话双方 · 数据不出设备</p>
+        </div>
+      </div>
+      <button id="howtoBtn" class="ghost-btn" type="button">使用说明</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="card upload-card">
+      <div class="tabs" role="tablist">
+        <button class="tab active" data-tab="file" type="button">选择音频文件</button>
+        <button class="tab" data-tab="record" type="button">直接录音</button>
+      </div>
+
+      <div class="tab-panel active" id="panel-file">
+        <label class="dropzone" id="dropzone" for="fileInput">
+          <input type="file" id="fileInput" accept="audio/*,.aac,.amr,.m4a,.mp3,.wav,.opus,.ogg,.flac,.m4b,.3gp,.caf,.webm" hidden />
+          <div class="dropzone-icon">⇪</div>
+          <div class="dropzone-title">点击选择或拖入音频文件</div>
+          <div class="dropzone-hint">支持微信通话录音 AAC/AMR、M4A、MP3、WAV、OPUS 等常见格式</div>
+        </label>
+      </div>
+
+      <div class="tab-panel" id="panel-record">
+        <div class="record-box">
+          <button id="recordBtn" class="record-btn" type="button" aria-label="开始录音">
+            <span class="record-dot"></span>
+          </button>
+          <div class="record-status" id="recordStatus">点击开始录音</div>
+          <div class="record-timer" id="recordTimer">00:00</div>
+        </div>
+      </div>
+
+      <div class="option-row">
+        <label class="option">
+          <span>识别引擎</span>
+          <select id="engineSelect">
+            <option value="auto" selected>自动（中文通话推荐）</option>
+            <option value="funasr">FunASR 中文</option>
+          </select>
+        </label>
+        <label class="option">
+          <span>说话人数量</span>
+          <select id="speakerSelect">
+            <option value="2" selected>2 人（通话）</option>
+            <option value="0">自动</option>
+          </select>
+        </label>
+      </div>
+    </section>
+
+    <section class="card progress-card hidden" id="progressCard">
+      <div class="progress-head">
+        <span id="progressMsg">正在处理…</span>
+        <span id="progressPct">0%</span>
+      </div>
+      <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+      <p class="progress-note">首次使用需要加载本地模型，较慢；转写大文件也请耐心等待。</p>
+    </section>
+
+    <section class="card result-card hidden" id="resultCard">
+      <div class="result-toolbar">
+        <div class="result-meta" id="resultMeta"></div>
+        <div class="toolbar-actions">
+          <button class="chip" id="copyBtn" type="button">复制全文</button>
+          <button class="chip" id="downloadTxt" type="button">导出 TXT</button>
+          <button class="chip" id="downloadSrt" type="button">导出 SRT</button>
+        </div>
+      </div>
+      <div class="speaker-legend" id="speakerLegend"></div>
+      <div class="transcript" id="transcript"></div>
+    </section>
+
+    <section class="card about-card">
+      <h2>关于</h2>
+      <p>识别与说话人分离全部在你自己的电脑上完成，音频不会上传到任何云端服务。</p>
+      <p class="about-tip">双声道通话录音会直接按左右声道区分通话者；单声道录音使用 AI 说话人分离。</p>
+    </section>
+  </main>
+
+  <dialog id="howtoDialog">
+    <div class="dialog-head">
+      <h2>使用说明</h2>
+      <button id="closeDialog" class="ghost-btn" type="button">关闭</button>
+    </div>
+    <ol>
+      <li>在电脑上启动后端服务（见项目 README）。</li>
+      <li>用手机浏览器访问电脑的局域网地址，或直接在电脑浏览器打开。</li>
+      <li>选择通话录音文件，或点“直接录音”现场录制。</li>
+      <li>等待转写完成，即可查看区分双方的对话稿，并复制或导出。</li>
+      <li>在手机浏览器菜单中选择“添加到主屏幕”，即可像 App 一样使用。</li>
+    </ol>
+  </dialog>
+
+  <script src="app.js"></script>
+</body>
+</html>
+
